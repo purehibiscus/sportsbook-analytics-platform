@@ -1,0 +1,371 @@
+version: 2
+
+models:
+
+  - name: fct_betting_frequency
+    description: >
+      Fact table containing sportsbook user betting frequency metrics.
+      The model analyzes betting activity patterns by aggregating
+      the total number of bets placed by users across sportsbook sessions.
+      Used for engagement analytics, behavioral monitoring,
+      fraud prevention, and user activity tracking.
+
+    columns:
+
+      # ==============================
+      # IDs
+      # ==============================
+
+      - name: user_id
+        description: >
+          Unique identifier assigned to each sportsbook user.
+
+        tests:
+          - not_null
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: total_bets
+        description: >
+          Total number of bets placed by the user
+          across all sportsbook sessions.
+
+      - name: betting_rank
+        description: >
+          Ranking of users based on total betting frequency.
+          Higher rank indicates higher sportsbook engagement.
+
+
+  - name: fct_promo_engagement
+    description: >
+      Fact table containing sportsbook promotion engagement analytics.
+      Measures user interaction with sportsbook promotional campaigns,
+      including free bets, bonuses, and promotional retention activity.
+      Used to evaluate promotion effectiveness and user engagement performance.
+
+    columns:
+
+      # ==============================
+      # Promotion Attributes
+      # ==============================
+
+      - name: promo_type
+        description: >
+          Type of sportsbook promotion offered to users.
+          Examples include bonus and freebet promotions.
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: total_users
+        description: >
+          Total number of users who engaged with sportsbook promotions.
+
+      - name: total_promo
+        description: >
+          Total number of promotions claimed or used by sportsbook users.
+
+      - name: retention_rate
+        description: >
+          Percentage of promotional users retained after
+          engaging with sportsbook promotions.
+
+
+  - name: fct_user_activity
+    description: >
+      Fact table analyzing sportsbook user activity and onboarding behavior.
+      Tracks the time required for users to place their first bet
+      after account signup and evaluates whether users continue
+      betting after their initial sportsbook interaction.
+      Supports retention, lifecycle, and engagement analytics.
+
+    columns:
+
+      # ==============================
+      # IDs
+      # ==============================
+
+      - name: user_id
+        description: >
+          Unique identifier assigned to each sportsbook user.
+
+        tests:
+          - not_null
+
+      # ==============================
+      # Timestamps
+      # ==============================
+
+      - name: signup_date
+        description: >
+          Timestamp representing when the user registered
+          on the sportsbook platform.
+
+      - name: first_bet_date
+        description: >
+          Timestamp representing when the user placed
+          their first sportsbook bet.
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: hours_to_first_bet
+        description: >
+          Total number of hours between user signup
+          and first sportsbook bet placement.
+
+      - name: total_bets
+        description: >
+          Total number of sportsbook bets placed by the user.
+
+      # ==============================
+      # Flags
+      # ==============================
+
+      - name: no_second_bet_flag
+        description: >
+          Boolean flag identifying users who placed only one bet
+          and never returned for a second sportsbook bet.
+
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  - name: fct_user_churn_metrics
+    description: >
+      Fact table containing sportsbook churn analytics and user inactivity metrics.
+      Used to analyze churned users by acquisition channels,
+      evaluate retention performance, and identify patterns
+      contributing to reduced user engagement and platform inactivity.
+
+    columns:
+
+      # ==============================
+      # Acquisition Attributes
+      # ==============================
+
+      - name: acquisition_channel
+        description: >
+          Marketing acquisition source responsible for
+          onboarding sportsbook users.
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: total_users
+        description: >
+          Total number of sportsbook users acquired through the channel.
+
+      - name: churned_users
+        description: >
+          Total number of inactive or churned sportsbook users.
+
+      - name: churn_rate
+        description: >
+          Percentage of sportsbook users classified as churned users.
+
+      # ==============================
+      # Flags
+      # ==============================
+
+      - name: is_active
+        description: >
+          Boolean activity indicator representing whether
+          the sportsbook user remains active.
+
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  - name: fct_user_lifecycle
+    description: >
+      Fact table analyzing sportsbook user lifecycle behavior,
+      engagement duration, and platform activity trends.
+      Tracks user betting intervals, active periods,
+      inactivity patterns, and post-signup engagement behavior.
+
+    columns:
+
+      # ==============================
+      # IDs
+      # ==============================
+
+      - name: user_id
+        description: >
+          Unique identifier assigned to each sportsbook user.
+
+        tests:
+          - not_null
+
+      - name: bet_id
+        description: >
+          Unique identifier assigned to each sportsbook bet.
+
+      # ==============================
+      # Timestamps
+      # ==============================
+
+      - name: placed_at
+        description: >
+          Timestamp representing when the sportsbook bet was placed.
+
+      - name: last_bet_date
+        description: >
+          Timestamp representing the user's previous sportsbook bet.
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: days_btwn_bets
+        description: >
+          Number of days between consecutive sportsbook bets.
+
+      - name: signup_days
+        description: >
+          Running count of sportsbook user signups by signup period.
+
+      # ==============================
+      # Flags
+      # ==============================
+
+      - name: is_active
+        description: >
+          Boolean activity flag representing whether
+          the sportsbook user is currently active.
+
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  - name: fct_user_retention
+    description: >
+      Fact table containing sportsbook retention analytics,
+      cohort analysis, and long-term engagement metrics.
+      Evaluates user return behavior after signup,
+      first bet activity, retention milestones,
+      and sportsbook user lifecycle performance.
+
+    columns:
+
+      # ==============================
+      # IDs
+      # ==============================
+
+      - name: user_id
+        description: >
+          Unique identifier assigned to each sportsbook user.
+
+      # ==============================
+      # Cohort Attributes
+      # ==============================
+
+      - name: signup_cohort
+        description: >
+          Monthly cohort grouping based on sportsbook signup date.
+
+      - name: acquisition_channel
+        description: >
+          Marketing source through which the sportsbook user was acquired.
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: cohort_size
+        description: >
+          Total number of users within the sportsbook signup cohort.
+
+      - name: retained_users
+        description: >
+          Total number of sportsbook users retained after signup.
+
+      - name: retention_rate
+        description: >
+          Percentage of retained sportsbook users
+          relative to total cohort size.
+
+      - name: settled_pct
+        description: >
+          Percentage of sportsbook bets successfully settled.
+
+      # ==============================
+      # Flags
+      # ==============================
+
+      - name: is_active
+        description: >
+          Boolean activity flag indicating whether
+          the sportsbook user remains active.
+
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  - name: fct_user_value_segmentation
+    description: >
+      Fact table segmenting sportsbook users into value-based customer groups
+      according to total net gaming revenue contribution.
+      Used for CRM targeting, VIP classification,
+      retention campaigns, and revenue optimization strategies.
+
+    columns:
+
+      # ==============================
+      # IDs
+      # ==============================
+
+      - name: user_id
+        description: >
+          Unique identifier assigned to each sportsbook user.
+
+        tests:
+          - not_null
+
+      # ==============================
+      # Metrics
+      # ==============================
+
+      - name: total_stake
+        description: >
+          Total amount wagered by the sportsbook user.
+
+      - name: total_payout
+        description: >
+          Total payout amount returned to the sportsbook user.
+
+      - name: total_revenue
+        description: >
+          Net gaming revenue generated from the sportsbook user.
+
+      - name: avg_stake_size
+        description: >
+          Average sportsbook stake amount placed by the user.
+
+      # ==============================
+      # Segmentation Attributes
+      # ==============================
+
+      - name: customer_class
+        description: >
+          Revenue-based sportsbook customer classification.
+
+          High-value users   = revenue > 100000
+          Middle-value users = revenue > 50000
+          Micro-value users  = revenue <= 50000
+
+        tests:
+          - accepted_values:
+              values:
+                - 'High-value users'
+                - 'Middle-value users'
+                - 'Micro-value users'

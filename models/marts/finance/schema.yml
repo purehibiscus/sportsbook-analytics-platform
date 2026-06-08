@@ -1,0 +1,241 @@
+version: 2
+
+models:
+
+  # =========================
+  # DAILY GGR
+  # =========================
+  - name: fct_daily_ggr
+    description: >
+      Daily Gross Gaming Revenue (GGR) performance model.
+      Tracks daily stake, payout, and net revenue trends to monitor sportsbook profitability over time.
+
+    columns:
+      - name: bet_date
+        description: Date of betting activity (daily grain)
+        tests:
+          - not_null
+
+      - name: total_stake
+        description: Total amount wagered per day (revenue exposure metric)
+
+      - name: total_payout
+        description: Total winnings paid out per day
+
+      - name: gross_gaming_revenue
+        description: Net revenue (stake - payout), core financial KPI
+
+      - name: revenue_margin_pct
+        description: Profit margin percentage per day (GGR / stake)
+
+      - name: is_profitable_day
+        description: Flag indicating whether revenue was positive
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # EXPECTED VS ACTUAL PROFIT
+  # =========================
+  - name: fct_expected_vs_actual_profit
+    description: >
+      Compares actual sportsbook profitability against expected payout behavior.
+      Includes user-level revenue contribution and portfolio ranking of users.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: total_stake
+        description: Total betting volume per user
+
+      - name: total_payout
+        description: Total winnings paid to user
+
+      - name: net_profit
+        description: User contribution to sportsbook revenue (stake - payout)
+
+      - name: payout_ratio
+        description: Payout efficiency metric (payout / stake)
+
+      - name: revenue_rank
+        description: Ranking of users by revenue contribution
+
+      - name: revenue_tier
+        description: >
+          User segmentation based on profitability contribution
+          (High / Medium / Low value users)
+        tests:
+          - accepted_values:
+              values: ['high', 'medium', 'low']
+
+
+  # =========================
+  # LEAGUE PROFITABILITY
+  # =========================
+  - name: fct_league_profitability
+    description: >
+      Measures financial performance across leagues.
+      Identifies which leagues generate highest revenue and betting volume.
+
+    columns:
+      - name: league
+        description: Sports league name
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total number of bets placed in league
+
+      - name: total_stake
+        description: Total wagering volume per league
+
+      - name: net_revenue
+        description: Profit contribution per league (stake - payout)
+
+      - name: revenue_rank
+        description: Ranking of leagues by profitability
+
+      - name: is_top_league
+        description: Flag identifying top-performing leagues
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # MARKET LOSSES
+  # =========================
+  - name: fct_market_losses
+    description: >
+      Analyzes loss distribution across betting markets.
+      Identifies where sportsbook experiences highest payout exposure.
+
+    columns:
+      - name: sport
+        description: Sport category
+        tests:
+          - not_null
+
+      - name: league
+        description: League associated with bets
+
+      - name: market_type
+        description: Betting market type (e.g. win/draw/handicap)
+
+      - name: total_stake
+        description: Total exposure per market
+
+      - name: total_payout
+        description: Total payouts in losing scenarios
+
+      - name: net_loss
+        description: Financial loss per market segment
+
+      - name: is_high_risk_market
+        description: Flag for high-loss markets
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # ODDS PERFORMANCE
+  # =========================
+  - name: fct_odds_performance
+    description: >
+      Evaluates relationship between odds levels and win rates.
+      Used to validate pricing efficiency and sportsbook risk balance.
+
+    columns:
+      - name: odds_bucket
+        description: Categorized odds grouping (low / mid / high)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Number of bets per odds bucket
+
+      - name: winning_bets
+        description: Number of winning bets per bucket
+
+      - name: win_rate
+        description: Probability of winning per odds segment
+
+      - name: is_high_odds_risk
+        description: Flag for high odds exposure groups
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # SETTLEMENT RATE
+  # =========================
+  - name: fct_settlement_bet_rate
+    description: >
+      Measures bet settlement efficiency.
+      Tracks proportion of bets resolved vs pending.
+
+    columns:
+      - name: status
+        description: Bet settlement status (won/lost/pending)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets per status category
+
+      - name: settled_bet_rate
+        description: Percentage of bets fully resolved
+
+      - name: is_fully_settled
+        description: Flag for fully completed bet states
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # SPORT REVENUE
+  # =========================
+  - name: fct_sport_revenue
+    description: >
+      Financial performance breakdown by sport.
+      Tracks revenue contribution, volatility, odds behavior, and win rates.
+
+    columns:
+      - name: sport
+        description: Sport category
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets per sport
+
+      - name: total_stake
+        description: Total wager volume per sport
+
+      - name: net_revenue
+        description: Profit contribution per sport
+
+      - name: win_rate
+        description: Probability of winning per sport
+
+      - name: payout_ratio
+        description: Payout efficiency per sport
+
+      - name: avg_odds
+        description: Average odds per sport (pricing metric)
+
+      - name: volatility_score
+        description: Revenue variability indicator per sport
+
+      - name: is_high_volatility
+        description: Flag for unstable sports revenue behavior
+        tests:
+          - accepted_values:
+              values: [true, false]

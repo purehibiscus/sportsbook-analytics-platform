@@ -1,0 +1,220 @@
+version: 2
+
+models:
+
+  # =====================================================
+  # BET SETTLEMENT ANALYSIS
+  # =====================================================
+  - name: fct_bet_settlement
+    description: >
+      Measures bet lifecycle completion status, focusing on settled vs pending bets.
+      This model tracks operational efficiency of bet resolution.
+
+    config:
+      meta:
+        domain: sportsbook_operations
+        grain: bet_id
+        model_type: operational_fact
+
+    columns:
+
+      - name: total_bets
+        description: Total number of bets processed
+        meta:
+          type: metric
+          metric_type: volume
+
+      - name: completion_status
+        description: Bet settlement state (won, lost, pending)
+        tests:
+          - accepted_values:
+              values: ['won', 'lost', 'pending']
+
+      - name: settled_pct
+        description: Percentage of bets that are fully settled
+        meta:
+          type: metric
+          metric_type: operational_efficiency
+
+
+  # =====================================================
+  # BETTING ACTIVITY & USER BEHAVIOR
+  # =====================================================
+  - name: fct_betting_activity
+    description: >
+      Combines time-of-day betting activity with session-level engagement
+      to analyze user activity intensity and behavioral timing patterns.
+
+    config:
+      meta:
+        domain: engagement_behavior
+        grain: user_session
+
+    columns:
+
+      - name: betting_hour
+        description: Hour of day when betting activity occurs
+        meta:
+          type: dimension
+          semantic: time_bucket
+
+      - name: total_bets
+        description: Total bets placed per time window
+        meta:
+          type: metric
+          metric_type: volume
+
+      - name: total_users
+        description: Unique active users per time window
+
+      - name: avg_bets_per_user
+        description: Average betting intensity per user
+        meta:
+          type: behavioral_metric
+          metric_type: engagement_intensity
+
+
+  # =====================================================
+  # MARKET LOSS ANALYSIS
+  # =====================================================
+  - name: fct_market_losses
+    description: >
+      Measures bookmaker exposure by analyzing losing bets across sports,
+      leagues, and market types.
+
+    columns:
+
+      - name: sport
+        tests:
+          - not_null
+
+      - name: league
+
+      - name: market_type
+
+      - name: total_stake
+        meta:
+          type: metric
+          metric_type: exposure
+
+      - name: total_payout
+        meta:
+          type: metric
+          metric_type: liability
+
+      - name: total_revenue
+        meta:
+          type: metric
+          metric_type: loss_profit
+
+
+  # =====================================================
+  # MARKET PROFITABILITY
+  # =====================================================
+  - name: fct_market_profitability
+    description: >
+      Evaluates profitability of sports markets and ranks user contribution
+      to bookmaker revenue.
+
+    columns:
+
+      - name: total_stake
+        meta:
+          type: metric
+
+      - name: total_payout
+        meta:
+          type: metric
+
+      - name: net_profit
+        description: Profit after payouts
+        meta:
+          type: metric
+          metric_type: profitability
+
+      - name: payout_ratio
+        description: Ratio of payout to stake
+        meta:
+          type: metric
+          metric_type: efficiency
+
+
+  # =====================================================
+  # ODDS ANALYSIS
+  # =====================================================
+  - name: fct_odds_analysis
+    description: >
+      Evaluates relationship between odds buckets and win rates
+      to validate pricing efficiency assumptions.
+
+    columns:
+
+      - name: odds_bucket
+        description: Categorized odds ranges
+
+      - name: total_bets
+
+      - name: winning_bets
+
+      - name: win_rate
+        meta:
+          type: behavioral_metric
+          metric_type: probability
+
+
+  # =====================================================
+  # SPORT VOLATILITY
+  # =====================================================
+  - name: fct_sport_volatility
+    description: >
+      Measures volatility of sports markets based on daily revenue fluctuation,
+      odds variation, and betting volume.
+
+    columns:
+
+      - name: sport
+        tests:
+          - not_null
+
+      - name: placed_at
+        description: Daily time grain for volatility analysis
+        meta:
+          type: dimension
+
+      - name: total_bets
+
+      - name: avg_odds
+        meta:
+          type: metric
+
+      - name: total_stake
+
+      - name: hold_pct
+        description: Revenue volatility indicator
+        meta:
+          type: risk_metric
+
+
+  # =====================================================
+  # SPORT & LEAGUE WIN RATES
+  # =====================================================
+  - name: fct_sport_win_rates
+    description: >
+      Measures win probability distribution across sports and leagues.
+
+    columns:
+
+      - name: sport
+        tests:
+          - not_null
+
+      - name: league
+
+      - name: total_bets
+
+      - name: winning_bets
+
+      - name: win_rate
+        meta:
+          type: behavioral_metric
+          metric_type: probability

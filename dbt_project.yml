@@ -1,0 +1,124 @@
+
+name: 'myProject'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'myProject'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         #These are directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+#===============================
+# Semanctic Layer Foundation
+#===============================
+vars:
+  high_value_threshold: 5000
+  risk_win_rate_threshold: 0.8
+  churn_days_threshold: 7
+
+#===============================
+# Model Configuration
+#===============================
+models:
+  myProject:
+
+    #-----------------------------
+    # STAGING LAYER
+    #-----------------------------
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging", "raw_clean"]
+      +docs:
+        node_color: "#B4D4FF"
+    
+    #------------------------------
+    # INTERMEDIATE LAYER
+    #-----------------------------
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      +tags: ["intermediate", "business_logic"]
+      +docs:
+        node_color: "#FFD580"
+    
+    #------------------------------
+    # MART LAYER (CORE BUSINESS)
+    #-----------------------------
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ["marts", "reporting"]
+      
+      +core:
+        tags: ["core", "dimensions", "facts"]
+      
+      +finance:
+        +tags: ["finance", "revenue", "profitability"]
+      
+      +crm:
+        +tags: ["crm", "retention", "lifecycle"]
+      
+      +engagement:
+        tags: ["engagement", "behavior"]
+
+      +risk:
+        +tags: ["risk", "fraud"]
+      
+      +trading:
+        +tags: ["trading", "odds", "performance"]
+      
+      +sportsbook:
+        +tags: ["sportsboo", "betting_engine"]
+
+      +user:
+        tags: ["user", "segmentation"]
+      
+      +acquisition:
+        tags: ["acquisition", "growth"]
+      
+      +shared:
+        +tags: ["shared", "dimensions"]
+      
+      +product:
+        +tags: ["product", "feature_usage"]
+      
+      +revenue:
+        +tags: ["revenue", "monetization"]
+      
+      +retention:
+        +tags: ["retention", "cohorts"]
+
+#============================================
+# TEST CONFIGURATION (GLOBAL QUALITY LAYER)
+#============================================
+tests:
+  +store_failures: true
+  +severity: warn
+
+#=================================================================
+# SNAPSHOT CONFIGURATION (This is for future slowly changing dims)
+#===================================================================
+snapshot:
+  myProject:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +update_at: updated_at
+  
+
+#============================================
+# CI/CD READINESS TAGGING STRUCTURE
+#============================================
+on-run-start:
+  - "{{ log('Starting dbt run in ' ~ target.name ~ ' environment', info=True) }}"
+
+on-run-end:
+  - "{{ log('Completed dbt run successfully', info=True) }}"

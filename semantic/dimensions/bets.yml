@@ -1,0 +1,54 @@
+semantic_models:
+
+  - name: bets
+    description: Core sportsbook betting transactions
+    model: ref('fct_bets')
+
+    dimensions:
+
+      - name: bet_id
+        type: categorical
+
+      - name: user_id
+        type: categorical
+
+      - name: sport
+        type: categorical
+
+      - name: league
+        type: categorical
+
+      - name: market_type
+        type: categorical
+
+      - name: bet_day
+        type: time
+
+      - name: status
+        type: categorical
+
+    measures:
+
+      - name: total_bets
+        agg: count
+        expr: bet_id
+
+      - name: total_stake
+        agg: sum
+        expr: bet_amount
+
+      - name: total_payout
+        agg: sum
+        expr: payout_amount
+
+      - name: revenue
+        agg: sum
+        expr: bet_amount - payout_amount
+
+      - name: win_rate
+        agg: average
+        expr: "case when status = 'won' then 1 else 0 end"
+
+      - name: avg_odds
+        agg: average
+        expr: odds_taken

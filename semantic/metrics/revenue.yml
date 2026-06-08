@@ -1,0 +1,17 @@
+semantic_models:
+
+  - name: financials
+    model: ref('fct_bets')
+
+    measures:
+      - name: total_stake
+        agg: sum
+        expr: bet_amount
+
+      - name: total_payout
+        agg: sum
+        expr: payout_amount
+
+      - name: revenue
+        agg: sum
+        expr: bet_amount - payout_amount

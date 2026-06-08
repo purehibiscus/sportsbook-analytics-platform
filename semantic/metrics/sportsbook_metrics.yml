@@ -1,0 +1,23 @@
+metrics:
+
+  - name: ggr
+    label: Gross Gaming Revenue
+    model: ref('fct_daily_ggr')
+    description: Net revenue after payouts
+    calculation_method: sum
+    expression: total_gaming_revenue
+    timestamp: bet_day
+    time_grains: [day, week, month]
+
+  - name: hold_percentage
+    label: Hold Percentage
+    model: ref('fct_sport_volatility')
+    calculation_method: average
+    expression: hold_pct
+    timestamp: bet_day
+
+  - name: win_rate
+    label: Sportsbook Win Rate
+    model: ref('fct_odds_performance')
+    calculation_method: average
+    expression: win_rate

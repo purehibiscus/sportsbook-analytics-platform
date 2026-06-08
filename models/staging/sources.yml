@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: betting_dw
+    database: euphoric-bazaar-492005-m8
+    schema: betting_dw
+
+    freshness:
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+
+    loaded_at_field: created_at
+    
+    tables:
+      - name: bronze_bets
+      - name: bronze_events
+      - name: bronze_odds_history
+      - name: bronze_promotions
+      - name: bronze_sessions
+      - name: bronze_transactions
+      - name: bronze_user_promotions
+      - name: bronze_users

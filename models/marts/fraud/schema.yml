@@ -1,0 +1,195 @@
+version: 2
+
+models:
+
+  # =========================
+  # BONUS ABUSE
+  # =========================
+  - name: fct_bonus_abuse
+    description: >
+      Identifies users exhibiting bonus abuse behavior patterns,
+      including users who wager little or no stake after receiving promotions.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: promo_type
+        description: Type of promotion received (bonus, freebet)
+
+      - name: total_bets
+        description: Total bets placed after receiving promotion
+
+      - name: total_stake
+        description: Total wagering volume after bonus issuance
+
+      - name: abuse_flag
+        description: >
+          Flag indicating potential bonus abuse (low or zero wagering behavior)
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: is_high_risk_bonus_user
+        description: Risk classification flag for promotional abuse
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # COUNTRY RISK METRICS
+  # =========================
+  - name: fct_country_risk_metrics
+    description: >
+      Evaluates fraud risk patterns by country using behavioral and transactional signals.
+      Identifies regions with elevated suspicious betting activity.
+
+    columns:
+      - name: country
+        description: User country
+        tests:
+          - not_null
+
+      - name: total_users
+        description: Total users per country
+
+      - name: total_revenue
+        description: Net revenue generated per country
+
+      - name: suspicious_users
+        description: Users flagged with abnormal or suspicious behavior
+
+      - name: fraud_rate
+        description: Percentage of suspicious users per country
+
+      - name: is_high_risk_country
+        description: Flag indicating elevated fraud exposure regions
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # MULTIPLE BET BEHAVIOR
+  # =========================
+  - name: fct_multiple_bet_behavior
+    description: >
+      Detects users exhibiting unusual multi-bet or clustered betting patterns,
+      which may indicate account farming or automated behavior.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets placed by user
+
+      - name: total_stake
+        description: Total wagering volume
+
+      - name: avg_stake
+        description: Average stake per bet
+
+      - name: multiple_bet_flag
+        description: Indicates multi-bet or clustered betting behavior
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # SUSPICIOUS EVENTS
+  # =========================
+  - name: fct_suspicious_events
+    description: >
+      Detects suspicious betting activity at event level,
+      including unusually high betting volume or abnormal stake distribution.
+
+    columns:
+      - name: event_id
+        description: Unique event identifier
+        tests:
+          - not_null
+
+      - name: total_users
+        description: Distinct users betting on event
+
+      - name: total_bets
+        description: Total bets placed on event
+
+      - name: total_stake
+        description: Total wager volume per event
+
+      - name: suspicious_bets
+        description: Bets exceeding risk threshold
+
+      - name: is_suspicious_event
+        description: Flag for abnormal betting activity at event level
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # USER BETTING ANOMALIES
+  # =========================
+  - name: fct_user_betting_anomalies
+    description: >
+      Identifies abnormal user betting behavior such as rapid betting frequency
+      and unusually high payout-to-stake ratios.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets placed by user
+
+      - name: avg_time_between_bets_minutes
+        description: Average time interval between bets (behavioral speed metric)
+
+      - name: payout_to_stake_ratio
+        description: Ratio indicating abnormal winnings relative to stake
+
+      - name: anomaly_flag
+        description: Indicates potential behavioral anomaly
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # USER WIN RISK
+  # =========================
+  - name: fct_user_win_risk
+    description: >
+      Detects users with unusually high win rates (>80%),
+      which may indicate fraud, system exploitation, or betting bias.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets placed by user
+
+      - name: win_rate
+        description: Percentage of winning bets per user
+
+      - name: is_high_win_user
+        description: Flag for abnormal winning pattern (>80% win rate)
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: risk_score
+        description: Composite fraud risk score based on win behavior and patterns

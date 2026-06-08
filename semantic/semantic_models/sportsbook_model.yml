@@ -1,0 +1,42 @@
+semantic_models:
+
+  - name: sportsbook_business
+    description: High-level sportsbook KPIs for BI dashboards and executives
+    model: ref('fct_sportbook_kpis')
+
+    measures:
+
+      - name: gross_gaming_revenue
+        agg: sum
+        expr: total_gaming_revenue
+
+      - name: total_stake
+        agg: sum
+        expr: total_stake
+
+      - name: total_payout
+        agg: sum
+        expr: total_payout
+
+      - name: hold_percentage
+        agg: average
+        expr: hold_pct
+
+      - name: sportsbook_win_rate
+        agg: average
+        expr: win_rate
+
+      - name: avg_odds
+        agg: average
+        expr: avg_odds
+
+    dimensions:
+
+      - name: bet_day
+        type: time
+
+      - name: sport
+        type: categorical
+
+      - name: league
+        type: categorical

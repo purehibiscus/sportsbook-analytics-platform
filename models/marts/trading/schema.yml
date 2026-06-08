@@ -1,0 +1,241 @@
+version: 2
+
+models:
+
+  # ==============================
+  # SPORT WIN RATE
+  # ==============================
+  - name: fct_sport_win_rate
+    description: >
+      Fact table measuring betting performance by sport, including win rate,
+      total bets, and winning outcomes. Used for evaluating sportsbook performance
+      at sport-level granularity.
+
+    columns:
+      - name: sport
+        description: Sport category identifier (e.g., football, basketball)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total number of bets placed for the sport
+        tests:
+          - not_null
+
+      - name: winning_bets
+        description: Number of winning bets per sport
+
+      - name: win_rate
+        description: Ratio of winning bets to total bets per sport (performance metric)
+
+
+  # ==============================
+  # LEAGUE WIN RATE
+  # ==============================
+  - name: fct_league_win_rate
+    description: >
+      Measures betting performance and win rate distribution across leagues
+      to identify strongest and weakest performing leagues.
+
+    columns:
+      - name: league
+        description: League identifier (e.g., EPL, NBA)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets placed per league
+
+      - name: winning_bets
+        description: Total winning bets per league
+
+      - name: win_rate
+        description: Win rate per league (winning_bets / total_bets)
+
+
+  # ==============================
+  # ODDS BUCKET ANALYSIS
+  # ==============================
+  - name: fct_odds_bucket_win_rate
+    description: >
+      Analyzes win rate distribution across predefined odds buckets
+      to understand betting performance by risk level.
+
+    columns:
+      - name: odds_bucket
+        description: Categorized odds range (low, mid, high risk bucket)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total bets per odds bucket
+
+      - name: winning_bets
+        description: Winning bets per odds bucket
+
+      - name: win_rate
+        description: Win rate per odds bucket
+
+
+  # ==============================
+  # ODDS RISK CORRELATION
+  # ==============================
+  - name: fct_odds_risk_correlation
+    description: >
+      Measures correlation between odds levels and win probability to validate
+      risk-return assumptions in betting behavior.
+
+    columns:
+      - name: odds_value_bucket
+        description: Risk classification of odds (low, medium, high, very high)
+
+      - name: total_bets
+        description: Total bets per odds segment
+
+      - name: winning_bets
+        description: Winning bets per odds segment
+
+      - name: win_rate
+        description: Probability of winning per odds segment
+
+
+  # ==============================
+  # SPORT PAYOUT PERFORMANCE
+  # ==============================
+  - name: fct_sport_payout_ratio
+    description: >
+      Measures profitability per sport using payout ratio and net revenue metrics.
+
+    columns:
+      - name: sport
+        description: Sport identifier
+        tests:
+          - not_null
+
+      - name: total_stake
+        description: Total amount staked per sport
+
+      - name: total_payout
+        description: Total payout per sport
+
+      - name: net_profit
+        description: Bookmaker profit per sport (stake - payout)
+
+      - name: payout_ratio
+        description: Payout efficiency ratio (payout / stake)
+
+
+  # ==============================
+  # MARKET LOSS ANALYSIS
+  # ==============================
+  - name: fct_market_loss_analysis
+    description: >
+      Identifies loss-making markets by sport, league, and market type.
+
+    columns:
+      - name: sport
+        description: Sport category
+
+      - name: league
+        description: League identifier
+
+      - name: market_type
+        description: Betting market type (e.g., over/under, winner)
+
+      - name: total_stake
+        description: Total stake in losing markets
+
+      - name: total_payout
+        description: Total payout in losing markets
+
+      - name: total_revenue
+        description: Net revenue (negative indicates loss exposure)
+
+
+  # ==============================
+  # PROFITABILITY OVERVIEW
+  # ==============================
+  - name: fct_profitability_overview
+    description: >
+      Compares expected vs actual sportsbook profitability using aggregate
+      stake, payout, and payout ratio metrics.
+
+    columns:
+      - name: total_stake
+        description: Total betting volume
+
+      - name: total_payout
+        description: Total payout amount
+
+      - name: net_profit
+        description: Net bookmaker profit
+
+      - name: payout_ratio
+        description: Payout efficiency metric
+
+
+  # ==============================
+  # SETTLEMENT PERFORMANCE
+  # ==============================
+  - name: fct_settlement_rate
+    description: >
+      Measures proportion of bets that are fully settled (won/lost)
+      vs pending bets.
+
+    columns:
+      - name: completion_status
+        description: Bet settlement status category (won/lost/pending)
+        tests:
+          - accepted_values:
+              values: ['won', 'lost', 'pending']
+
+      - name: total_bets
+        description: Total bets per status group
+
+      - name: settled_pct
+        description: Percentage of bets that are settled (won or lost)
+
+
+  # ==============================
+  # AVERAGE ODDS BY SPORT
+  # ==============================
+  - name: fct_avg_odds_by_sport
+    description: >
+      Tracks average betting odds offered per sport.
+
+    columns:
+      - name: sport
+        description: Sport category
+        tests:
+          - not_null
+
+      - name: avg_odds
+        description: Average odds value per sport
+
+
+  # ==============================
+  # SPORT VOLATILITY
+  # ==============================
+  - name: fct_sport_volatility
+    description: >
+      Measures daily volatility in sportsbook performance using betting volume,
+      odds movement, and hold percentage.
+
+    columns:
+      - name: sport
+        description: Sport category
+
+      - name: placed_at
+        description: Date of betting activity snapshot (daily grain)
+
+      - name: total_bets
+        description: Total bets per sport per day
+
+      - name: avg_odds
+        description: Average odds per sport per day
+
+      - name: total_stake
+        description: Total stake per sport per day
+
+      - name: hold_pct
+        description: Bookmaker hold percentage (profitability ratio)

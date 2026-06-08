@@ -1,0 +1,23 @@
+semantic_models:
+
+  - name: users
+    model: ref('dim_users')
+
+    dimensions:
+      - name: user_id
+        type: categorical
+
+      - name: country
+        type: categorical
+
+      - name: acquisition_channel
+        type: categorical
+
+    measures:
+      - name: total_users
+        agg: count_distinct
+        expr: user_id
+
+      - name: active_users
+        agg: count_distinct
+        expr: "case when is_active = true then user_id end"

@@ -1,0 +1,197 @@
+version: 2
+
+models:
+
+  # =========================
+  # ACQUISITION ENGAGEMENT
+  # =========================
+  - name: fct_acquisition_engagement
+    description: >
+      Measures user retention performance across acquisition channels.
+      Tracks retained vs churned users and computes retention rate per acquisition channel.
+
+    columns:
+      - name: acquisition_channel
+        description: Source channel through which the user was acquired (e.g. referral, ads, organic)
+        tests:
+          - not_null
+
+      - name: total_users
+        description: Total number of users acquired per channel (metric)
+
+      - name: retained_users
+        description: Number of users still active (is_active = true)
+
+      - name: churned_users
+        description: Number of users inactive (is_active = false)
+
+      - name: retention_rate
+        description: Retained_users / total_users (key performance metric)
+
+      - name: channel_rank
+        description: Ranking of acquisition channels by retention performance (1 = best)
+
+      - name: is_top_channel
+        description: Flag indicating whether the channel is in top-performing group (boolean)
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # BETTING INTENSITY
+  # =========================
+  - name: fct_betting_intensity
+    description: >
+      Analyzes betting activity distribution across hours of the day.
+      Identifies peak betting periods based on transaction volume and user activity.
+
+    columns:
+      - name: betting_hour
+        description: Hour of day (0–23) when bets were placed
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total number of bets placed within the hour (metric)
+
+      - name: total_users
+        description: Distinct users active within the hour (metric)
+
+      - name: avg_bets_per_user
+        description: Engagement intensity per user per hour (total_bets / total_users)
+
+      - name: is_peak_hour
+        description: Flag identifying peak betting hour(s)
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # COUNTRY ACTIVITY
+  # =========================
+  - name: fct_country_activity
+    description: >
+      Evaluates betting performance and engagement by country.
+      Highlights revenue contribution and user participation by geography.
+
+    columns:
+      - name: country
+        description: User country of origin
+        tests:
+          - not_null
+
+      - name: total_users
+        description: Distinct active users per country (metric)
+
+      - name: total_bets
+        description: Total bets placed per country (metric)
+
+      - name: total_revenue
+        description: Net revenue contribution per country (bet_amount - payout_amount)
+
+      - name: country_rank
+        description: Ranking of countries by revenue contribution
+
+      - name: is_high_value_market
+        description: Flag indicating top revenue-generating countries
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # DEVICE ENGAGEMENT
+  # =========================
+  - name: fct_device_engagement
+    description: >
+      Measures engagement performance across device types (mobile, desktop, tablet).
+      Evaluates betting activity and user distribution per device.
+
+    columns:
+      - name: device_type
+        description: Device used by user (mobile, desktop, tablet)
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Total betting activity per device (metric)
+
+      - name: total_users
+        description: Distinct users per device (metric)
+
+      - name: avg_bets_per_user
+        description: Engagement intensity per device
+
+      - name: device_share_pct
+        description: Percentage share of total bets by device
+
+      - name: is_primary_device
+        description: Flag identifying dominant device type
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+
+  # =========================
+  # MULTI-SPORT BEHAVIOR
+  # =========================
+  - name: fct_multi_sport_behavior
+    description: >
+      Analyzes user diversification across multiple sports.
+      Identifies users betting on more than one sport category.
+
+    columns:
+      - name: user_id
+        description: Unique user identifier
+        tests:
+          - not_null
+
+      - name: total_sports
+        description: Number of distinct sports a user has bet on (metric)
+
+      - name: is_multi_sport_user
+        description: Flag indicating if user bets on multiple sports
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: multi_sport_user_pct
+        description: Percentage of users betting on multiple sports (portfolio diversification metric)
+
+
+  # =========================
+  # PEAK BETTING HOURS
+  # =========================
+  - name: fct_peak_betting_hours
+    description: >
+      Combines betting activity with session behavior to identify peak engagement hours.
+      Joins bet activity with session data for time-based behavioral insights.
+
+    columns:
+      - name: betting_hour
+        description: Hour of day derived from placed_at timestamp
+        tests:
+          - not_null
+
+      - name: total_bets
+        description: Number of bets placed in the hour
+
+      - name: avg_session_duration
+        description: Average session duration per hour (minutes or seconds depending on model)
+
+      - name: total_sessions
+        description: Number of sessions recorded in the hour
+
+      - name: engagement_score
+        description: Composite metric combining bets and session activity
+
+      - name: is_peak_engagement_hour
+        description: Flag for highest engagement hours
+        tests:
+          - accepted_values:
+              values: [true, false]
+
+      - name: snapshot_date
+        description: Date of aggregation for time-series tracking

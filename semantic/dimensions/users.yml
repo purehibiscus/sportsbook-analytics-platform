@@ -1,0 +1,9 @@
+dimensions:
+  - name: user_id
+    type: string
+
+  - name: signup_date
+    type: time
+
+  - name: country
+    type: categorical

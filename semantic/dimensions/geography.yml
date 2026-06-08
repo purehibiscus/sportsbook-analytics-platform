@@ -1,0 +1,33 @@
+semantic_models:
+
+  - name: geography
+    description: Geographic dimension for sportsbook users and betting activity
+    model: ref('dim_geography')
+
+    dimensions:
+
+      - name: country
+        type: categorical
+        description: Country where the bet was placed
+
+      - name: region
+        type: categorical
+        description: Broader regional grouping (e.g. EMEA, LATAM)
+
+      - name: city
+        type: categorical
+        description: User city if available
+
+    measures:
+
+      - name: total_users
+        agg: count_distinct
+        expr: user_id
+
+      - name: total_bets
+        agg: count
+        expr: bet_id
+
+      - name: total_stake
+        agg: sum
+        expr: bet_amount

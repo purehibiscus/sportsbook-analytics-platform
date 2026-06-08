@@ -1,0 +1,17 @@
+target/
+dbt_packages/
+logs/
+
+.env
+
+*.json
+
+airflow.db
+
+__pycache__/
+
+.terraform/
+
+terraform.tfstate
+
+terraform.tfstate.backup

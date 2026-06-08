@@ -1,0 +1,426 @@
+```yml
+version: 2
+
+exposures:
+
+  # ==========================================================
+  # EXECUTIVE PLATFORM OVERVIEW
+  # ==========================================================
+  - name: sportsbook_platform_overview
+    label: Sportsbook Executive Overview Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_platform_overview
+    description: >
+      Executive-level sportsbook performance dashboard providing
+      a consolidated overview of betting activity, revenue,
+      retention, user growth, fraud exposure, and operational KPIs.
+
+      Dashboard Features:
+      - KPI cards
+      - Executive scorecards
+      - Dynamic filters
+      - Cross-dashboard drill-through
+      - Time-series forecasting
+      - Geo heatmaps
+      - Cohort comparisons
+      - Revenue contribution analysis
+
+      Tableau Features Used:
+      - Parameters
+      - Dashboard actions
+      - Sets
+      - Groups
+      - Clusters
+      - Forecast models
+      - Dynamic zone visibility
+
+      Primary KPIs:
+      - Gross Gaming Revenue (GGR)
+      - Net Profit
+      - Hold Percentage
+      - Daily Active Users
+      - Total Stakes
+      - Retention Rate
+      - Fraud Risk Score
+      - Settlement Rate
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('mart_platform_overview')
+      - ref('fct_daily_revenue')
+      - ref('fct_user_retention')
+      - ref('fct_sport_revenue')
+      - ref('fct_fraud_score')
+
+    tags:
+      - executive
+      - finance
+      - sportsbook
+      - tableau
+      - production
+
+    meta:
+      dashboard_folder: Executive
+      refresh_frequency: daily
+      default_granularity: daily
+
+      filters:
+        - date_range
+        - sport
+        - country
+        - acquisition_channel
+        - device_type
+
+      chart_types:
+        - KPI Cards
+        - Area Chart
+        - Line Chart
+        - Geo Map
+        - Heatmap
+        - Bar Chart
+        - Scatter Plot
+
+      tableau_features:
+        - parameters
+        - dashboard_actions
+        - groups
+        - sets
+        - clusters
+        - drillthrough
+        - forecasting
+
+      stakeholders:
+        - CEO
+        - COO
+        - Head of Trading
+        - Head of CRM
+        - Finance Team
+
+
+  # ==========================================================
+  # FINANCE ANALYTICS
+  # ==========================================================
+  - name: sportsbook_finance_analytics
+    label: Sportsbook Finance Analytics Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_finance_analytics
+
+    description: >
+      Financial analytics dashboard tracking sportsbook profitability,
+      payout exposure, hold percentage, stake trends, and market-level
+      profitability performance.
+
+      KPIs:
+      - Gross Gaming Revenue
+      - Net Revenue
+      - Hold %
+      - Payout Ratio
+      - Average Stake
+      - Revenue by Sport
+      - Revenue by League
+      - Market Loss Exposure
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('mart_bi_finance_overview')
+      - ref('fct_daily_revenue')
+      - ref('fct_market_profitability')
+      - ref('fct_sport_revenue')
+      - ref('fct_league_profitability')
+
+    tags:
+      - finance
+      - revenue
+      - profitability
+      - tableau
+
+    meta:
+      dashboard_folder: Finance
+
+      filters:
+        - date_range
+        - sport
+        - league
+        - market_type
+        - country
+
+      parameters:
+        - dynamic_hold_threshold
+        - payout_ratio_limit
+
+      chart_types:
+        - Waterfall Chart
+        - Line Chart
+        - Bar Chart
+        - Tree Map
+        - Heatmap
+
+      tableau_actions:
+        - filter_action
+        - highlight_action
+        - url_action
+
+      refresh_frequency: daily
+
+
+  # ==========================================================
+  # CRM & RETENTION
+  # ==========================================================
+  - name: sportsbook_crm_retention
+    label: CRM and User Retention Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_crm_retention
+
+    description: >
+      CRM dashboard focused on user lifecycle management,
+      acquisition efficiency, churn analysis, retention cohorts,
+      and customer engagement behavior.
+
+      KPIs:
+      - Day 1 Retention
+      - Day 7 Retention
+      - Day 30 Retention
+      - Churn Rate
+      - Customer Lifetime Value
+      - Average Sessions per User
+      - Activation Rate
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('mart_crm_user_retention_summary')
+      - ref('fct_user_retention')
+      - ref('fct_signup_cohorts')
+      - ref('fct_channel_retention')
+      - ref('fct_user_ltv')
+
+    tags:
+      - crm
+      - retention
+      - lifecycle
+      - tableau
+
+    meta:
+      dashboard_folder: CRM
+
+      filters:
+        - signup_cohort
+        - acquisition_channel
+        - device_type
+        - country
+
+      chart_types:
+        - Cohort Heatmap
+        - Retention Curve
+        - Funnel Chart
+        - KPI Cards
+        - Sankey Diagram
+
+      tableau_features:
+        - cohort_analysis
+        - dynamic_parameters
+        - retention_sets
+        - dashboard_navigation
+
+      refresh_frequency: daily
+
+
+  # ==========================================================
+  # TRADING PERFORMANCE
+  # ==========================================================
+  - name: sportsbook_trading_performance
+    label: Trading Performance Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_trading_performance
+
+    description: >
+      Trading analytics dashboard focused on odds efficiency,
+      market exposure, volatility, payout risks, and sport-level
+      trading performance.
+
+      KPIs:
+      - Sport Win Rate
+      - League Win Rate
+      - Odds Bucket Performance
+      - Settlement Rate
+      - Market Exposure
+      - Sport Volatility
+      - Payout Ratio
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('fct_sport_win_rate')
+      - ref('fct_league_win_rate')
+      - ref('fct_odds_bucket_win_rate')
+      - ref('fct_market_loss_analysis')
+      - ref('fct_sport_volatility')
+
+    tags:
+      - trading
+      - sportsbook
+      - odds
+      - volatility
+
+    meta:
+      dashboard_folder: Trading
+
+      filters:
+        - sport
+        - league
+        - odds_bucket
+        - market_type
+        - settlement_status
+
+      chart_types:
+        - Scatter Plot
+        - Volatility Heatmap
+        - Trend Lines
+        - Distribution Histogram
+        - KPI Cards
+
+      tableau_features:
+        - odds_clustering
+        - predictive_forecasting
+        - dynamic_risk_parameters
+
+      refresh_frequency: hourly
+
+
+  # ==========================================================
+  # FRAUD & RISK MONITORING
+  # ==========================================================
+  - name: sportsbook_risk_monitoring
+    label: Fraud and Risk Monitoring Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_risk_monitoring
+
+    description: >
+      Fraud monitoring dashboard identifying suspicious betting behavior,
+      abnormal payout activity, multi-account risks, and promotional abuse.
+
+      KPIs:
+      - Fraud Risk Score
+      - Suspicious Users
+      - Bonus Abuse Rate
+      - Velocity Risk
+      - Abnormal Win Rate
+      - Country Risk Exposure
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('mart_risk_user_summary')
+      - ref('fct_bonus_abuse')
+      - ref('fct_country_risk_metrics')
+      - ref('fct_user_betting_anomalies')
+      - ref('fct_user_win_risk')
+
+    tags:
+      - fraud
+      - risk
+      - monitoring
+      - compliance
+
+    meta:
+      dashboard_folder: Risk
+
+      filters:
+        - country
+        - acquisition_channel
+        - fraud_score_band
+        - suspicious_flag
+
+      chart_types:
+        - Risk Heatmap
+        - Scatter Plot
+        - Fraud Distribution Histogram
+        - Network Graph
+        - KPI Cards
+
+      tableau_features:
+        - anomaly_detection
+        - clusters
+        - drillthrough_actions
+        - risk_segmentation
+
+      refresh_frequency: hourly
+
+
+  # ==========================================================
+  # USER ENGAGEMENT ANALYTICS
+  # ==========================================================
+  - name: sportsbook_user_engagement
+    label: User Engagement Analytics Dashboard
+    type: dashboard
+    maturity: high
+    url: https://tableau.foodbyte.ng/views/sportsbook_user_engagement
+
+    description: >
+      User engagement analytics dashboard measuring session activity,
+      betting intensity, device engagement, and behavioral patterns.
+
+      KPIs:
+      - Peak Betting Hour
+      - Session Duration
+      - Average Bets per User
+      - Device Engagement Rate
+      - Multi-Sport User Percentage
+
+    owner:
+      name: Nadani Abbas Ahmad
+      email: nadaniabbas@foodbyte.ng
+
+    depends_on:
+      - ref('mart_engagement_behavior_summary')
+      - ref('fct_betting_intensity')
+      - ref('fct_device_engagement')
+      - ref('fct_peak_betting_hours')
+      - ref('fct_multi_sport_behavior')
+
+    tags:
+      - engagement
+      - behavior
+      - analytics
+      - tableau
+
+    meta:
+      dashboard_folder: Engagement
+
+      filters:
+        - device_type
+        - betting_hour
+        - country
+        - sport
+
+      chart_types:
+        - Session Heatmap
+        - Line Chart
+        - Device Distribution Pie
+        - Behavioral Funnel
+        - KPI Cards
+
+      tableau_features:
+        - device_clusters
+        - engagement_sets
+        - parameter_actions
+
+      refresh_frequency: daily
+```
