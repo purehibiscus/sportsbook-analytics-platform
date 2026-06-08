@@ -1,15 +1,24 @@
-Welcome to your new dbt project!
+# Sportsbook Analytics Platform
 
-### Using the starter project
+A production-grade analytics engineering project built with dbt, BigQuery, Airflow, and BI tools.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Overview
+This project models sportsbook data into scalable analytics marts for:
+- User behavior tracking
+- Revenue & finance analytics
+- Fraud detection
+- Engagement & retention analysis
+- Trading & odds performance
 
+## Tech Stack
+- dbt (data modeling)
+- BigQuery (warehouse)
+- Airflow (orchestration)
+- Power BI / Tableau (visualization)
+- Terraform (infra as code)
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Architecture
+Bronze → Silver → Gold layered dbt architecture with BI semantic models.
+
+## Author
+purehibiscus
